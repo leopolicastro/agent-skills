@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Install these agent skills + AGENTS.md for Crush and Claude Code.
+# Install these agent skills + AGENTS.md for OpenCode and Crush.
 #
-# - Symlinks each skills/<name> into ~/.agents/skills/<name> (Crush) and
-#   ~/.claude/skills/<name> (Claude Code) so `git pull` updates them in place.
-# - Symlinks AGENTS.md to ~/.claude/CLAUDE.md if none exists; never clobbers
-#   an existing file it didn't create.
+# - Symlinks each skills/<name> into ~/.agents/skills/<name> (discovered by
+#   both OpenCode and Crush) so `git pull` updates them in place.
+# - Symlinks AGENTS.md to ~/.config/opencode/AGENTS.md if none exists; never
+#   clobbers an existing file it didn't create.
 #
 # Idempotent: safe to re-run after every pull.
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-skills_targets=("${HOME}/.agents/skills" "${HOME}/.claude/skills")
-claude_md="${HOME}/.claude/CLAUDE.md"
+skills_dir="${HOME}/.agents/skills"
+opencode_agents_md="${HOME}/.config/opencode/AGENTS.md"
 
 warnings=0
 
@@ -32,17 +32,15 @@ link_into_place() {
   fi
 }
 
-for target in "${skills_targets[@]}"; do
-  for skill_dir in "$repo_dir"/skills/*/; do
-    link_into_place "${skill_dir%/}" "$target/$(basename "$skill_dir")"
-  done
+for skill_dir in "$repo_dir"/skills/*/; do
+  link_into_place "${skill_dir%/}" "$skills_dir/$(basename "$skill_dir")"
 done
 
-link_into_place "$repo_dir/AGENTS.md" "$claude_md"
+link_into_place "$repo_dir/AGENTS.md" "$opencode_agents_md"
 
 echo
 if [ "$warnings" -gt 0 ]; then
   echo "Done with $warnings warning(s), see above."
   exit 1
 fi
-echo "Done. Run /skills in Claude Code, or check the skills list in Crush, to confirm."
+echo "Done. Check the skills list in OpenCode or Crush to confirm."

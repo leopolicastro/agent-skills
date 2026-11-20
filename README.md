@@ -1,6 +1,6 @@
 # agent-skills
 
-Portable agent skills + coding standards, packaged for Crush and Claude Code
+Portable agent skills + coding standards, packaged for OpenCode and Crush
 (both use the standard `SKILL.md` agent-skills format).
 
 ## Contents
@@ -14,7 +14,7 @@ Portable agent skills + coding standards, packaged for Crush and Claude Code
 | `skills/refactor/` | `/refactor`: behavior-preserving cleanup pass over the last commit (subtract, then readability), tests green before and after; its checklists live in `clean-code-and-refactoring` |
 | `skills/tdd/` | Disciplined red-green-refactor loop with an observed-failure gate (ported from Test Double's MIT-licensed [han](https://github.com/testdouble/han) plugin — see `skills/tdd/LICENSE`) |
 | `AGENTS.md` | Global coding standards (TDD-first, testing rules, definition of done) |
-| `install.sh` | Symlinks everything into place for Crush and Claude Code |
+| `install.sh` | Symlinks everything into place for OpenCode and Crush |
 
 ## Install (work machine)
 
@@ -25,14 +25,14 @@ gh repo clone leopolicastro/agent-skills ~/Projects/agent-skills
 
 The script symlinks:
 
-- each `skills/<name>` → `~/.agents/skills/<name>` (discovered by Crush)
-- each `skills/<name>` → `~/.claude/skills/<name>` (discovered by Claude Code)
-- `AGENTS.md` → `~/.claude/CLAUDE.md` (Claude Code's global instructions),
-  only if you don't already have one; an existing file is never overwritten,
-  so merge by hand instead.
+- each `skills/<name>` → `~/.agents/skills/<name>` (discovered by both
+  OpenCode and Crush)
+- `AGENTS.md` → `~/.config/opencode/AGENTS.md` (OpenCode's global
+  instructions), only if you don't already have one; an existing file is never
+  overwritten, so merge by hand instead.
 
-Then run `/skills` in Claude Code, or check the skills list in Crush, to
-confirm all six skills are listed.
+Then check the skills list in OpenCode or Crush to confirm all six skills
+are listed.
 
 ## Updating
 
@@ -45,10 +45,10 @@ git pull
 Re-run `./install.sh` only if new skills were added (it's idempotent).
 
 `install.sh` never removes links, so when a pull deletes a skill, remove its
-now-broken links by hand:
+now-broken link by hand:
 
 ```sh
-rm ~/.claude/skills/<name> ~/.agents/skills/<name>
+rm ~/.agents/skills/<name>
 ```
 
 ## Using with Crush
