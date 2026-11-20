@@ -13,6 +13,7 @@ Portable agent skills + coding standards, packaged for OpenCode and Crush
 | `skills/prove-it-works/` | Failure-first, end-to-end proof that a change actually works |
 | `skills/refactor/` | `/refactor`: behavior-preserving cleanup pass over the last commit (subtract, then readability), tests green before and after; its checklists live in `clean-code-and-refactoring` |
 | `skills/tdd/` | Disciplined red-green-refactor loop with an observed-failure gate (ported from Test Double's MIT-licensed [han](https://github.com/testdouble/han) plugin — see `skills/tdd/LICENSE`) |
+| `skills/frontend-design/` | Distinctive, non-templated visual design for new or reshaped UI (vendored verbatim from Anthropic's Apache-2.0 [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) Claude Code plugin at `44490cc` — see `skills/frontend-design/LICENSE.txt`) |
 | `AGENTS.md` | Global coding standards (TDD-first, testing rules, definition of done) |
 | `install.sh` | Symlinks everything into place for OpenCode and Crush |
 
@@ -31,7 +32,7 @@ The script symlinks:
   instructions), only if you don't already have one; an existing file is never
   overwritten, so merge by hand instead.
 
-Then check the skills list in OpenCode or Crush to confirm all six skills
+Then check the skills list in OpenCode or Crush to confirm all seven skills
 are listed.
 
 ## Updating
@@ -50,6 +51,11 @@ now-broken link by hand:
 ```sh
 rm ~/.agents/skills/<name>
 ```
+
+`skills/frontend-design/` is a vendored copy, so `git pull` won't pick up
+upstream changes. To refresh it, copy `SKILL.md` and `LICENSE.txt` from the
+upstream plugin's `skills/frontend-design/` and update the commit in the table
+above.
 
 ## Using with Crush
 
