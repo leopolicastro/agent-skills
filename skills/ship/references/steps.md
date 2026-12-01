@@ -43,6 +43,22 @@ follow its own stated fallback and say in your report that you did, so nobody
 reads a timeboxed skim as a full sweep.
 ```
 
+**[STANDARDS]** — in every step that writes or proposes code:
+
+```
+Before you propose or change any code, read these agent instructions and follow
+them:
+{instruction file paths, one per line}
+Also read any AGENTS.md (or CLAUDE.md, in a directory with no AGENTS.md) between
+the repository root and the files you'll touch. Where they say to use a skill
+for this language or this kind of code — `sandi-metz-design` for
+object-oriented code, say, or `idiomatic-ruby-and-rails` for Ruby — load it
+before your first edit and apply it. Where they conflict with the skill this
+step follows, the instructions win, except for the deviations this prompt
+states. Say in your report which skills you loaded for this, or that none
+applied.
+```
+
 **[AFTERWARD]**
 
 ```
@@ -71,6 +87,9 @@ General agent. It edits nothing in the repo, but may write its sketch to a temp 
 Follow the `preparatory-refactor` skill with the SPEC as the feature.
 
 [NO_NESTING]
+
+[STANDARDS] The moves you propose have to be ones those instructions and skills
+would accept.
 
 The skill is right that you identify and do not edit. Change nothing in the
 repository. Nobody is watching this run, so there is no one to show the naive
@@ -109,6 +128,8 @@ change nothing. A move you judged unsafe is a stop, not this.
 
 {the identify step's report, verbatim}
 
+[STANDARDS]
+
 The suite that covers the site: {testCommand, or "find it yourself"}. It passes
 now and passes after, unchanged. A move that needs a new test is the feature, not
 preparation — stop there. Paste the suite's summary line before and after.
@@ -136,6 +157,9 @@ General agent.
 
 Follow the `tdd` skill to build the SPEC. Its acceptance criteria are the whole
 scope, and seed the test list.
+
+[STANDARDS] `tdd` reads the project's standards in its Step 1 too; the paths
+above make sure it finds the global ones.
 
 One deviation from the skill, and only one: it leaves committing to the user.
 Commit instead — a later step diffs against what you left. [COMMIT]
@@ -271,6 +295,8 @@ Each entry in `left` goes on the PR for whoever owns it. Write it as one short
 plain-English sentence a non-programmer could follow: the decision, not the code.
 No file paths, no finding numbers.
 
+[STANDARDS]
+
 Run the suite after and report `suiteGreen` honestly. [COMMIT] [AFTERWARD]
 
 Roster:
@@ -301,7 +327,7 @@ to fix or predates this branch, and say which in the report.
 {if criteria were unbuilt:} These criteria were never built, so do not go looking
 for them: {criteriaUnbuilt}
 
-Fix what is broken. [COMMIT] Report `suiteGreen` after any fix.
+Fix what is broken. [STANDARDS] [COMMIT] Report `suiteGreen` after any fix.
 
 Where a criterion shows up on a screen, screenshot it once it holds, if you have a
 way to. Save the images under a `ship-screenshots` directory in the system temp

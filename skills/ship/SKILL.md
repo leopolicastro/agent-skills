@@ -68,6 +68,14 @@ by hand in fresh sessions instead.
 - **A clean tree.** `git status --porcelain`. Anything uncommitted besides the SPEC
   is someone else's work, and the review would read it as this change: halt before
   starting and name the files.
+- **The standards.** List the paths of the agent instruction files that govern this
+  repo: the global one your harness loads, if it exists (`~/.config/opencode/AGENTS.md`
+  in OpenCode, `~/.claude/CLAUDE.md` in Claude Code), and the project's `AGENTS.md`, or
+  its `CLAUDE.md` where there's no `AGENTS.md`. Every step that writes or proposes code
+  gets these paths through the `[STANDARDS]` block in `references/steps.md`. Don't
+  count on a subagent inheriting the instructions you were given: some harnesses pass
+  them on and some don't. Passing the paths costs nothing either way. Don't summarize
+  the files yourself; the steps read them.
 
 Keep a running record as you go — the SPEC path, the suite's last reported state, the
 step reports, the screenshots, and each step's `afterward` lines (assumptions,
