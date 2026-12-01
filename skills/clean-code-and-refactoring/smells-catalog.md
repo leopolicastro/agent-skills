@@ -1,6 +1,18 @@
 # Code Smells Catalog
 
-A reach-for-it list of smells, grouped by severity, with a recommended refactoring move.
+A reach-for-it list of smells, grouped by kind, with a recommended refactoring move.
+
+Names in **bold** are the standard ones from Fowler's *Refactoring*, as catalogued at
+[refactoring.guru](https://refactoring.guru/refactoring/smells). Cite a smell by that
+name in a review finding or a commit message, so the reader has a concept and a fix to
+look up, not an opinion to argue with. Smells without a bold name are ours.
+
+This is the one catalog: `refactor` uses it to pick moves, and `multi-lens-review`'s
+conventions reviewer uses it to name what it reports.
+
+Several of these only mean something in class-based code — the inheritance and
+interface section most of all. Skip the ones the language can't have rather than
+stretching them to fit.
 
 ## Severity scale
 
@@ -8,39 +20,59 @@ A reach-for-it list of smells, grouped by severity, with a recommended refactori
 - **🟡 Worth fixing** — increases maintenance cost; address in next refactor pass.
 - **🟢 Nuisance** — cosmetic / stylistic; fix when you're nearby.
 
+Severity is a default, not a verdict. In a review, a smell earns a finding by what it
+already costs in the diff in front of you, whatever its color here.
+
 ## Scope smells
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
-| God class (>200 LOC, >10 methods) | 🔴 | Multiple reasons to change; impossible to test in isolation | Extract classes by responsibility |
-| Long method (>20 LOC; Sandi rule: >5 LOC) | 🟡 | Doing many things; hard to name | Extract method per concept |
-| Long parameter list (>4 args) | 🟡 | Hard to call correctly; missing object | Introduce parameter object |
-| Primitive obsession (string for email everywhere) | 🟡 | Validation scattered; no place for behavior | Wrap in a value object |
-| Data clump (3+ params travel together) | 🟡 | Same set of fields appears across signatures | Extract a class |
-| Feature envy (method uses another object's data more than its own) | 🟡 | Logic in the wrong place | Move method to the data's owner |
-| Inappropriate intimacy (two classes touching each other's internals) | 🟡 | Tight coupling; one change breaks both | Push boundary; expose proper messages |
+| **Large Class** — a god class (>200 LOC, >10 methods), gaining fields and methods in every feature | 🔴 | Multiple reasons to change; impossible to test in isolation | Extract classes by responsibility |
+| **Long Method** (>20 LOC; Sandi rule: >5 LOC) — new lines keep landing in it | 🟡 | Doing many things; hard to name | Extract method per concept |
+| **Long Parameter List** (>4 args) | 🟡 | Hard to call correctly; missing object | Introduce parameter object |
+| **Primitive Obsession** (string for email everywhere) | 🟡 | Validation scattered; no place for behavior | Wrap in a value object |
+| **Data Clumps** (3+ params travel together) | 🟡 | Same set of fields appears across signatures | Extract a class |
+| **Feature Envy** (method uses another object's data more than its own) | 🟡 | Logic in the wrong place | Move method to the data's owner |
+| **Data Class** — fields and accessors, no behavior, while callers do its work | 🟢 | The behavior that belongs to the data lives everywhere else | Move the callers' logic into it (Move Method) |
+| **Inappropriate Intimacy** (two classes touching each other's internals) | 🟡 | Tight coupling; one change breaks both | Push boundary; expose proper messages |
 | Cyclic dependency between modules | 🔴 | Can't test or change either independently | Introduce a third role; invert one direction |
+
+## Change smells
+
+| Smell | Severity | Why it hurts | Move |
+|---|---|---|---|
+| **Divergent Change** — one class edited for several unrelated reasons | 🟡 | Every change risks the unrelated ones beside it | Extract a class per reason to change |
+| **Shotgun Surgery** — one behavior change needs small edits across many files | 🟡 | Easy to miss one; suggests a missing module boundary | Move the scattered pieces into one place (Move Method, Move Field) |
+| **Parallel Inheritance Hierarchies** — adding a class here forces one there | 🟡 | Adding a class requires adding two | Compose instead; extract role |
 
 ## Duplication smells
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
-| Identical duplication | 🟡 | Bug fixes need N edits | Extract function |
-| Similar-but-not-identical duplication | 🟢 then 🟡 | Wait for 3rd use; then Flock to abstraction | Apply Flocking Rules; introduce parameter or polymorphism |
-| Parallel inheritance hierarchies | 🟡 | Adding a class requires adding two | Compose instead; extract role |
+| **Duplicate Code**, identical | 🟡 | Bug fixes need N edits | Extract function |
+| **Duplicate Code**, similar but not identical | 🟢 then 🟡 | Wait for 3rd use; then Flock to abstraction | Apply Flocking Rules; introduce parameter or polymorphism |
+| Duplicate copies that have drifted apart | 🔴 | A fix landed in one copy and not the other | Reconcile, then extract |
 | Duplicate test setup | 🟢 | Tests fragile to setup changes | Extract helper or `setup` block; consider FactoryBot |
 
 ## Conditional smells
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
-| `case` on type / `is_a?` / `kind_of?` | 🔴 | Open/Closed violation; new types require editing | Replace with polymorphism (one class per branch) |
+| **Switch Statements** — `case` on type / `is_a?` / `kind_of?` | 🔴 | Open/Closed violation; new types require editing | Replace with polymorphism (one class per branch) |
 | Switch statement returning different "kind" of result | 🟡 | Doing too many things | Extract per-case method or class |
 | Long if/elsif chain on the same variable | 🟡 | Same as case on type | Hash dispatch or polymorphism |
 | Flag argument (`fetch(force: true)`) | 🟡 | Function is two functions hiding | Split into two functions |
 | Negative conditional that reads worse than positive | 🟢 | Cognitive load | Invert; rename predicate |
 | Nested conditionals (>2 levels) | 🟡 | Hard to read; prone to bugs | Extract method; guard clauses |
 | Conditional that replicates type check | 🔴 | Missing duck type | Introduce role / interface |
+
+## Inheritance and interface smells
+
+| Smell | Severity | Why it hurts | Move |
+|---|---|---|---|
+| **Refused Bequest** — a subclass ignores most of what it inherits, or overrides it to raise or do nothing | 🟡 | The hierarchy lies about what's substitutable | Replace inheritance with delegation |
+| **Alternative Classes with Different Interfaces** — two classes do one job under different method names | 🟡 | Callers can't swap them; the duck type is hiding | Rename to one interface; extract the shared role |
+| **Temporary Field** — set in one code path, empty everywhere else | 🟡 | Readers can't tell when it's safe to use | Extract the path and its field into their own class |
 
 ## Dependency smells
 
@@ -50,7 +82,8 @@ A reach-for-it list of smells, grouped by severity, with a recommended refactori
 | Hardcoded class name in business logic | 🟡 | Future renames break unrelated code | Hide behind a method |
 | Argument-order dependence | 🟡 | Caller has to remember positions | Use keyword arguments |
 | Volatile-stable inversion (stable depends on volatile) | 🔴 | Stable code breaks on volatile change | Invert: introduce role; depend on role |
-| Long message chain (`a.b.c.d`) | 🟡 | Demeter violation; many neighbors | Delegate or restructure |
+| **Message Chains** (`a.b.c.d`) | 🟡 | Demeter violation; many neighbors | Delegate or restructure |
+| **Incomplete Library Class** — callers bolt workarounds onto a library you can't edit | 🟢 | The workaround gets copied to every caller | Wrap the library behind your own interface, and mock that, not the library |
 
 ## Naming smells
 
@@ -67,7 +100,7 @@ A reach-for-it list of smells, grouped by severity, with a recommended refactori
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
-| Comment explains *what* the code does | 🟡 | Better name would suffice | Extract method; better name |
+| **Comments** — the comment explains *what* the code does | 🟡 | Better name would suffice | Extract method; better name |
 | Comment is out of date | 🔴 | Misleads future readers | Delete or update |
 | Commented-out code | 🟡 | Noise; git remembers | Delete |
 | Section dividers in long file (`# ----- USERS -----`) | 🟡 | The file should be split | Extract files/classes |
@@ -77,12 +110,16 @@ A reach-for-it list of smells, grouped by severity, with a recommended refactori
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
+| **Dead Code** — a variable, method, or class nothing references | 🟢 | Readers assume it matters; it rots unseen | Delete |
 | Result computed and never used | 🟡 | Wasted work; readers assume it matters | Remove dead code |
 | Same value fetched or computed twice in one path | 🟡 | Wasted work; the two copies can drift | Extract variable; reuse it |
 | Unused import or dependency | 🟢 | Noise; slower loads and installs | Delete |
 | Parameter gets the same value at every call site (tests included) | 🟢 | Callers pass what the function could own | Remove parameter |
 | Variable that is only returned or passed straight on | 🟢 | One more name to track, for nothing | Inline variable — keep it if its name explains the expression |
 | Hand-rolled version of a built-in | 🟢 | More code to read and to get wrong | Substitute algorithm — unless the built-in version is harder to read |
+| **Middle Man** — a method, class, or wrapper that only forwards | 🟢 | Indirection that adds no meaning | Remove middle man; call the real one |
+| **Lazy Class** — too little behavior to justify its own file | 🟢 | One more place to look, for nothing | Inline class; collapse hierarchy |
+| **Speculative Generality** — a hook, parameter, or class built for a future that hasn't arrived | 🟡 | Maintained, tested, and read for a caller that doesn't exist | Inline or delete it; add it back when the second case arrives |
 
 ## Test smells
 
@@ -97,6 +134,9 @@ A reach-for-it list of smells, grouped by severity, with a recommended refactori
 | Eyeballing fixtures | 🟢 | Readability | Use FactoryBot / data builders |
 
 ## Performance smells (Rails-specific)
+
+These are defects as much as smells: in a review they belong to the defects reviewer,
+not the conventions one.
 
 | Smell | Severity | Why it hurts | Move |
 |---|---|---|---|
@@ -122,16 +162,18 @@ For each smell, the typical mechanical refactor:
 | Remove Parameter | Same argument at every call site |
 | Substitute Algorithm | A built-in or simpler algorithm does the same job |
 | Rename | Better name found |
-| Move Method | Feature envy detected |
-| Extract Class | Cohesive cluster of methods |
+| Move Method | Feature envy detected; data class whose callers do its work |
+| Move Field | Shotgun surgery: the data lives far from what changes with it |
+| Extract Class | Cohesive cluster of methods; divergent change; temporary field |
 | Inline Class | Class no longer pulls weight |
+| Collapse Hierarchy | Lazy subclass that barely differs from its parent |
 | Hide Delegate | Demeter violation: caller traversing too deep |
 | Remove Middle Man | Class is just forwarding; expose real one |
 | Introduce Parameter Object | Long parameter list; parameters travel together |
 | Replace Magic Number with Named Constant | Magic number in code |
 | Replace Conditional with Polymorphism | Case on type / kind |
 | Replace Type Code with Subclass | Type tag + behavior diverges by tag |
-| Replace Inheritance with Delegation | Subclass uses only some superclass |
+| Replace Inheritance with Delegation | Subclass uses only some superclass; refused bequest |
 | Replace Delegation with Inheritance | Class is just forwarding all messages |
 | Pull Up Method | Identical method in siblings |
 | Push Down Method | Method only used by one subclass |

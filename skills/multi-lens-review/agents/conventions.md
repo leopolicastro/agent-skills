@@ -12,7 +12,7 @@ Convention findings that hold up look like "the other three of these do X, at `<
 
 ## Smells
 
-`{skill_dir}/references/smells.md` has the catalog with the tell for each one. Read it and name the smell you're reporting — a named smell gives the author a concept and a refactoring to look up, where "this feels messy" gives them an argument to have with you.
+`{skill_dir}/../clean-code-and-refactoring/smells-catalog.md` has the catalog: each smell's standard name in bold, a default severity, and the move that fixes it. Read it and name the smell you're reporting by its bold name — a named smell gives the author a concept and a refactoring to look up, where "this feels messy" gives them an argument to have with you. Its severity column doesn't decide anything here; the cost test below does. Its performance section is the defects reviewer's.
 
 A smell earns a finding when it's already costing something in this diff:
 

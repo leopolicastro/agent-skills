@@ -86,4 +86,4 @@ The single thesis: **the cost of code is the cost of changing it.** Clarity beat
 - Polishing everything to the same standard. A 10-line script doesn't need the treatment a core service does; calibrate the effort to what the code is.
 - Inventing changes. If the code is already clear, say so and leave it.
 
-See `lessons.md` for the long-form lessons and chapter-by-chapter highlights from the four sources.
+See `smells-catalog.md` for every smell under its standard name, with a default severity and the move that fixes it, and `lessons.md` for the long-form lessons and chapter-by-chapter highlights from the four sources.
