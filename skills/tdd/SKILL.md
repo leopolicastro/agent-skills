@@ -16,6 +16,8 @@ description: >
 > Ported from the `tdd` skill in Test Double's MIT-licensed
 > [han](https://github.com/testdouble/han) plugin suite (han-coding 3.3.0) —
 > see [LICENSE](./LICENSE). Adapted to be self-contained and agent-agnostic.
+> The "Working from a SPEC" rule in Step 2 follows thoughtbot's MIT-licensed
+> [the-process](https://github.com/thoughtbot/the-process) `implement-with-tdd`.
 
 ## Constraints (read before anything else)
 
@@ -133,6 +135,18 @@ sub-dollar charge" is a list item; "use a BigDecimal" is not. Follow
 name behaviors, and which test-naming convention to adopt (the project's
 existing convention and any discovered coding standard win over a literal
 "should" default).
+
+**Working from a SPEC.** When handed a SPEC (the `slice` skill writes them to
+`docs/specs/<slug>.md`), its acceptance criteria are the whole scope: each one
+seeds at least one list item, and a behavior no criterion names does not go on
+the list. A suggested design, test path, or ordering in it is a guess from a
+session that never ran the suite; yours will, so where the repo contradicts the
+SPEC the repo wins, and the Step 5 summary says so rather than diverging
+quietly. Its `## Where to look` paths are where an earlier session found the
+relevant code: open them before searching, but treat them as pointers, not a
+plan, and nothing on that list is work you owe. The section names the commit it
+was written at; when that isn't `HEAD`, read each file before trusting the
+reason beside it, and skip a path that's gone, saying so in the summary.
 
 **Fixing existing broken behavior is a regression test, not a bug-asserting
 test.** When the work fixes broken behavior, the list item names the *desired
