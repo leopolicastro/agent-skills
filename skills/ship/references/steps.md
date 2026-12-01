@@ -203,9 +203,10 @@ concurrently, one per lens: `defects`, `spec-fidelity`, `conventions`, `domains`
 `compatibility`.
 
 ```
-Read {skillDir}/agents/{lens}.md and act only as that reviewer. Read no other file
-in that skill — its dispatch and synthesis steps are not yours, and they describe
-git commands that would write to a tree you are reviewing.
+Read {skillDir}/agents/{lens}.md and act only as that reviewer. Read the
+reference files it points you to, and no other file in that skill — its dispatch
+and synthesis steps are not yours, and they describe git commands that would
+write to a tree you are reviewing.
 
 Wherever that file writes {skill_dir}, it means: {skillDir}
 
