@@ -1,5 +1,5 @@
 ---
-name: ship
+name: ship-spec
 description: Take a SPEC written by `slice` from preparatory refactor through TDD, a five-lens review with fixes, verification against the running app, and a draft PR — each step in a fresh subagent that never saw the one before, committing after every step. Use when the user says "ship this SPEC", "ship docs/specs/<slug>.md", or wants a scoped SPEC built and opened as a draft PR without watching each step.
 ---
 
@@ -8,7 +8,7 @@ description: Take a SPEC written by `slice` from preparatory refactor through TD
 > [LICENSE](./LICENSE). Rewritten to run as subagents dispatched by the current
 > session instead of a Claude Code workflow script.
 
-# Ship
+# Ship a SPEC
 
 `slice` gives you a SPEC. This runs the rest of the chain against it:
 

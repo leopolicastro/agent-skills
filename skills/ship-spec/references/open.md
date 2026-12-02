@@ -133,7 +133,7 @@ Name the model you're running, from your system prompt or harness: its name and 
 ID, like `Claude Opus 5.5 (claude-opus-5-5)`. Don't know it? Write `an AI model`.
 Never guess a model.
 
-- **Body**, last line, its own paragraph: `_Written by {model} ({ID}) with ship. No
+- **Body**, last line, its own paragraph: `_Written by {model} ({ID}) with ship-spec. No
   human has edited this yet._`
 - **Each note**, its own last line: `_{model} ({ID})_`. Notes show up one at a time
   on GitHub, so each needs it.

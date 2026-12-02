@@ -1,6 +1,6 @@
 ---
 name: slice
-description: Cut a feature or idea down to one full-stack vertical slice and write it as a SPEC — a job story plus Given/When/Then acceptance criteria — after reading the codebase and interviewing the user to cut scope. Writes docs/specs/<slug>.md once the user approves the exact text. Use before building a feature, when an idea is too big or vague to test-drive, or when the user says "slice", "spec this", "scope this down", or "what's the smallest thing we can ship". Its SPEC feeds `preparatory-refactor`, `tdd`, `multi-lens-review`, and `ship`.
+description: Cut a feature or idea down to one full-stack vertical slice and write it as a SPEC — a job story plus Given/When/Then acceptance criteria — after reading the codebase and interviewing the user to cut scope. Writes docs/specs/<slug>.md once the user approves the exact text. Use before building a feature, when an idea is too big or vague to test-drive, or when the user says "slice", "spec this", "scope this down", or "what's the smallest thing we can ship". Its SPEC feeds `preparatory-refactor`, `tdd`, `multi-lens-review`, and `ship-spec`.
 ---
 
 > Ported from the `slice` skill in thoughtbot's MIT-licensed

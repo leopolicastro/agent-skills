@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit the current changes as atomic commits whose messages record the why, risks, tradeoffs, alternatives tried and dropped, and anything left unchecked — staging only what this session made. Use when the user says "commit", "commit this", or asks to turn the working tree into commits; `ship` uses it after every step.
+description: Commit the current changes as atomic commits whose messages record the why, risks, tradeoffs, alternatives tried and dropped, and anything left unchecked — staging only what this session made. Use when the user says "commit", "commit this", or asks to turn the working tree into commits; `ship-spec` uses it after every step.
 ---
 
 > Ported from the `commit` skill in thoughtbot's MIT-licensed
@@ -11,7 +11,7 @@ description: Commit the current changes as atomic commits whose messages record 
 
 The history is the audit log for what an agent did. Months from now someone runs
 `git blame` on a line nobody remembers writing, and the commit message is the only
-record of why it's there. Inside `ship` it matters sooner: the steps after this one
+record of why it's there. Inside `ship-spec` it matters sooner: the steps after this one
 never saw the session that wrote the code. They get the SPEC, the step reports,
 and these commits, and they won't explain a decision nobody wrote down.
 

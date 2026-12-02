@@ -18,7 +18,7 @@ Portable agent skills + coding standards, packaged for OpenCode and Crush
 | `skills/preparatory-refactor/` | Before a feature: the 0–3 behavior-preserving refactors that would shrink its diff. Identifies, never edits |
 | `skills/multi-lens-review/` | Five parallel read-only reviewers (defects, SPEC fidelity, conventions, domains, compatibility), 80+ confidence findings with evidence |
 | `skills/commit/` | Atomic commits whose messages record the why, risks, tradeoffs, and what wasn't checked |
-| `skills/ship/` | Runs a SPEC through prepare → `tdd` → review → verify → draft PR, each step in a fresh subagent |
+| `skills/ship-spec/` | Runs a SPEC through prepare → `tdd` → review → verify → draft PR, each step in a fresh subagent |
 | `skills/diff-explainer/` | A self-contained HTML walkthrough of a change's why, risks, and tradeoffs, written to a local file |
 | `skills/ask-agent/` | How best to ask the agent for something — prompt, `AGENTS.md`, skill, command, subagent, formatter/hook/plugin — checked against OpenCode's or Claude Code's current docs |
 | `skills/understand/` | Learn a change or feature Socratically: questions about consequences, grounded in the real code |
@@ -31,10 +31,11 @@ Portable agent skills + coding standards, packaged for OpenCode and Crush
 The eleven skills from `slice` down are ported from thoughtbot's MIT-licensed
 [the-process](https://github.com/thoughtbot/the-process) at `b07b35e` (each has
 its own `LICENSE`), with the Claude Code-specific parts rewritten so they run in
-any harness with skills and subagents. `ask-agent`, `ship`, and
+any harness with skills and subagents. `ask-agent`, `ship-spec`, and
 `diff-explainer` are our own versions of upstream's `ask-claude`, `ship`, and
 `diff-explainer`, which depend on Claude Code's docs, Workflow tool, and
-Artifact tool.
+Artifact tool. `ship-spec` is renamed so it doesn't collide with Claude Code's
+built-in `/ship`.
 
 ## Building a feature
 
@@ -44,7 +45,7 @@ The skills chain, each step ideally in a fresh session:
 2. `slice` to cut the idea to one SPEC. `understand`, `eli5`, or `rubber-duck`
    to check you follow it.
 3. `preparatory-refactor`, then `tdd` against the SPEC, then
-   `multi-lens-review` and `prove-it-works`. Or hand steps 3 onward to `ship`,
+   `multi-lens-review` and `prove-it-works`. Or hand steps 3 onward to `ship-spec`,
    which runs them unattended and opens a draft PR.
 4. `diff-explainer` to see why the change looks the way it does before you put
    your name on it.

@@ -1,4 +1,4 @@
-# Ship's step prompts
+# ship-spec's step prompts
 
 Copy each prompt into the subagent tool as written, replacing every `{placeholder}`.
 Paste the shared blocks below wherever a prompt names them in capitals, e.g.
@@ -355,7 +355,7 @@ General agent.
 ```
 [CONTEXT]
 
-Open a draft pull request for this branch by following {ship dir}/references/open.md.
+Open a draft pull request for this branch by following {ship-spec dir}/references/open.md.
 The SPEC this branch builds is {spec path}.
 
 Review findings left for the author, to raise as open questions on the lines they
