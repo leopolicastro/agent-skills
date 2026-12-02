@@ -1,7 +1,7 @@
 # agent-skills
 
-Portable agent skills + coding standards, packaged for OpenCode and Crush
-(both use the standard `SKILL.md` agent-skills format).
+Portable agent skills + coding standards, packaged for OpenCode, Crush, and
+Claude Code (all use the standard `SKILL.md` agent-skills format).
 
 ## Contents
 
@@ -27,6 +27,7 @@ Portable agent skills + coding standards, packaged for OpenCode and Crush
 | `skills/domain-model/` | Turn a described business process into language, events, rules, aggregates, and contexts in `docs/domains/` |
 | `AGENTS.md` | Global coding standards (TDD-first, testing rules, definition of done) |
 | `install.sh` | Symlinks everything into place for OpenCode and Crush |
+| `install-claude.sh` | Symlinks everything into place for Claude Code, minus the skills its plugins already provide |
 
 The eleven skills from `slice` down are ported from thoughtbot's MIT-licensed
 [the-process](https://github.com/thoughtbot/the-process) at `b07b35e` (each has
@@ -69,21 +70,42 @@ Then check the skills list in OpenCode or Crush to confirm all eighteen skills
 are listed (`refactor` is user-invoked only, so it may not appear in the
 model's list).
 
+## Install (Claude Code)
+
+```sh
+./install-claude.sh
+```
+
+The script symlinks:
+
+- each `skills/<name>` → `~/.claude/skills/<name>`, except the skills in its
+  `SKIP_SKILLS` list, `tdd` and `frontend-design`. It expects those from the
+  `han-coding` and `frontend-design` plugins, and removes any link to them an
+  earlier run left behind. Without those plugins, take them off the list.
+- `AGENTS.md` → `~/.claude/CLAUDE.md`, only if you don't already have one; an
+  existing file is never overwritten, so merge by hand instead.
+
+Then run `/skills` in Claude Code to confirm all sixteen skills are listed
+(`refactor` is user-invoked only, so it may not appear in the model's list).
+
 ## Updating
 
-Because everything is symlinked, updates are just:
+Because everything is symlinked, updates to existing skills are just:
 
 ```sh
 git pull
 ```
 
-Re-run `./install.sh` only if new skills were added (it's idempotent).
+A pull alone doesn't install a skill it adds. When one does, re-run
+`./install.sh`, and `./install-claude.sh` for Claude Code (both are
+idempotent).
 
-`install.sh` never removes links, so when a pull deletes a skill, remove its
-now-broken link by hand:
+Neither script removes links, so when a pull deletes or renames a skill,
+remove its now-broken link by hand:
 
 ```sh
-rm ~/.agents/skills/<name>
+rm ~/.agents/skills/<name>    # OpenCode and Crush
+rm ~/.claude/skills/<name>    # Claude Code
 ```
 
 `skills/frontend-design/` is a vendored copy, so `git pull` won't pick up
